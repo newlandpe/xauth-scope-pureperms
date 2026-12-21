@@ -1,0 +1,11 @@
+# Configure which OAuth2 scopes are exposed by XAuthPurePerms.
+scopes:
+  ranks:
+    enabled: true
+    name: "ranks"
+  rank:
+    enabled: true
+    name: "rank"
+  permissions:
+    enabled: true
+    name: "permissions"
