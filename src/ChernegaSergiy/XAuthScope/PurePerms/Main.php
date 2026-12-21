@@ -28,7 +28,7 @@ declare(strict_types=1);
 namespace ChernegaSergiy\XAuthScope\PurePerms;
 
 use _64FF00\PurePerms\PurePerms;
-use ChernegaSergiy\XAuth\Api\Scope\ScopePlugin;
+use ChernegaSergiy\XAuth\Presentation\Scope\ScopePlugin;
 use ChernegaSergiy\XAuth\Domain\Event\FetchScopesEvent;
 
 use function array_unique;
