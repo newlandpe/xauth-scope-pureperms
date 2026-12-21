@@ -20,24 +20,66 @@ declare(strict_types=1);
 namespace ChernegaSergiy\XAuthScope\PurePerms;
 
 use _64FF00\PurePerms\PurePerms;
-use pocketmine\plugin\PluginBase;
+use ChernegaSergiy\XAuth\Api\Scope\ScopePlugin;
+use ChernegaSergiy\XAuth\Domain\Event\FetchScopesEvent;
 
-final class Main extends PluginBase {
+use function array_unique;
+use function array_values;
 
-    protected function onEnable(): void {
+final class Main extends ScopePlugin {
+
+    private PurePerms $purePerms;
+
+    protected function onScopeEnable(): bool {
         $purePerms = $this->getServer()->getPluginManager()->getPlugin("PurePerms");
         if (!$purePerms instanceof PurePerms) {
             $this->getLogger()->error("PurePerms plugin not found or incompatible; disabling XAuthPurePerms.");
             $this->getServer()->getPluginManager()->disablePlugin($this);
+            return false;
+        }
+
+        $this->purePerms = $purePerms;
+        return true;
+    }
+
+    protected function getDefaultScopes(): array {
+        return [
+            "ranks" => "ranks",
+            "rank" => "rank",
+            "permissions" => "permissions",
+        ];
+    }
+
+    protected function resolveScopes(FetchScopesEvent $event): void {
+        $iPlayer = $event->getPlayer() ?? $this->getServer()->getOfflinePlayer($event->getUsername());
+        if ($iPlayer === null) {
             return;
         }
 
-        $this->saveDefaultConfig();
-        $scopeConfig = ScopeConfig::fromConfig($this->getConfig());
+        $wantRanks = $this->scopes->isRequested($event, "ranks");
+        $wantRank = $this->scopes->isRequested($event, "rank");
 
-        $this->getServer()->getPluginManager()->registerEvents(
-            new ScopeListener($scopeConfig, $purePerms, $this->getServer()),
-            $this,
-        );
+        if ($wantRanks || $wantRank) {
+            $userDataMgr = $this->purePerms->getUserDataMgr();
+            $group = $userDataMgr->getGroup($iPlayer);
+            if ($group !== null) {
+                if ($wantRanks) {
+                    $expDate = $userDataMgr->getExpDate($iPlayer);
+                    $this->scopes->set($event, "ranks", [
+                        "group" => $group->getName(),
+                        "alias" => $group->getAlias(),
+                        "expires_at" => $expDate > 0 ? $expDate : null,
+                    ]);
+                }
+
+                if ($wantRank) {
+                    $this->scopes->set($event, "rank", $group->getName());
+                }
+            }
+        }
+
+        if ($this->scopes->isRequested($event, "permissions")) {
+            $this->scopes->set($event, "permissions", array_values(array_unique($this->purePerms->getPermissions($iPlayer))));
+        }
     }
 }
