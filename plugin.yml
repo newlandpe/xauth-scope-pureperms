@@ -1,10 +1,8 @@
 name: XAuthPurePerms
 version: 1.0.0
-api: 5.0.0
 main: ChernegaSergiy\XAuthScope\PurePerms\Main
+api: 5.0.0
 author: ChernegaSergiy
+description: "XAuth Plugin Scope Provider bridge for PurePerms."
 website: https://github.com/xauth-ecosystem/xauth-scope-pureperms
-description: XAuth Plugin Scope Provider bridge for PurePerms
-depend:
-  - XAuth
-  - PurePerms
+depend: ["XAuth", "PurePerms"]
