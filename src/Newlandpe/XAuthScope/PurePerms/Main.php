@@ -25,11 +25,11 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\XAuthScope\PurePerms;
+namespace Newlandpe\XAuthScope\PurePerms;
 
 use _64FF00\PurePerms\PurePerms;
-use ChernegaSergiy\XAuth\Presentation\Scope\ScopePlugin;
-use ChernegaSergiy\XAuth\Domain\Event\FetchScopesEvent;
+use Newlandpe\XAuth\Presentation\Scope\ScopePlugin;
+use Newlandpe\XAuth\Domain\Event\FetchScopesEvent;
 
 use function array_unique;
 use function array_values;
