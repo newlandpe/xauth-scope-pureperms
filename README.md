@@ -1,15 +1,15 @@
 # XAuthPurePerms
 
-[![Build](https://github.com/xauth-ecosystem/xauth-scope-pureperms/actions/workflows/build.yml/badge.svg)](https://github.com/xauth-ecosystem/xauth-scope-pureperms/actions/workflows/build.yml)
+[![Build](https://github.com/newlandpe/xauth-scope-pureperms/actions/workflows/build.yml/badge.svg)](https://github.com/newlandpe/xauth-scope-pureperms/actions/workflows/build.yml)
 
-A PocketMine-MP 5 bridge plugin that exposes [PurePerms](https://github.com/AxolotlBucketLabs/PurePerms) player groups and permissions to [xauthd](https://github.com/xauth-ecosystem/xauthd) OAuth2 `GET /user` responses through the [XAuth](https://github.com/xauth-ecosystem/xauth-pmmp) Plugin Scope Provider API (`FetchScopesEvent`).
+A PocketMine-MP 5 bridge plugin that exposes [PurePerms](https://github.com/AxolotlBucketLabs/PurePerms) player groups and permissions to [xauthd](https://github.com/newlandpe/xauthd) OAuth2 `GET /user` responses through the [XAuth](https://github.com/newlandpe/xauth-pmmp) Plugin Scope Provider API (`FetchScopesEvent`).
 
 Supports both online and offline players synchronously using exact player resolution (`getOfflinePlayer()` instead of prefix matching).
 
 ## Requirements
 
 - PocketMine-MP API `5.0.0` (including Axolotl-PM)
-- [XAuth](https://github.com/xauth-ecosystem/xauth-pmmp) (`FetchScopesEvent`)
+- [XAuth](https://github.com/newlandpe/xauth-pmmp) (`FetchScopesEvent`)
 - [PurePerms](https://github.com/AxolotlBucketLabs/PurePerms) (PM5)
 
 ## Supported Scopes
