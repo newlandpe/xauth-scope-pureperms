@@ -40,6 +40,8 @@ scopes:
 
 ## Installation
 
+Install the PurePerms scope extension on your server by following these steps:
+
 1. Ensure `XAuth` and `PurePerms` are installed on your server.
 2. Place `XAuthPurePerms.phar` into your `plugins/` directory.
 3. Restart the server and adjust `plugin_data/XAuthPurePerms/config.yml` if needed.
