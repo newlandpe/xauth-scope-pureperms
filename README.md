@@ -1,6 +1,4 @@
-# <img src=".github/logo.png" align="right" width="128" alt="XAuth logo">XAuthPurePerms
-
-[![Build](https://github.com/newlandpe/xauth-scope-pureperms/actions/workflows/build.yml/badge.svg)](https://github.com/newlandpe/xauth-scope-pureperms/actions/workflows/build.yml)
+# <img src=".github/logo.png" align="right" width="128" alt="XAuth logo">XAuthPurePerms [![Build](https://github.com/newlandpe/xauth-scope-pureperms/actions/workflows/build.yml/badge.svg)](https://github.com/newlandpe/xauth-scope-pureperms/actions/workflows/build.yml)
 
 A PocketMine-MP 5 bridge plugin that exposes [PurePerms](https://github.com/AxolotlBucketLabs/PurePerms) player groups and permissions to [xauthd](https://github.com/newlandpe/xauthd) OAuth2 `GET /user` responses through the [XAuth](https://github.com/newlandpe/xauth-pmmp) Plugin Scope Provider API (`FetchScopesEvent`).
 
