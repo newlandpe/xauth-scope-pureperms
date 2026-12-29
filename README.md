@@ -1,6 +1,4 @@
-<img src=".github/logo.png" align="right" width="128" alt="XAuth logo">
-
-# XAuthPurePerms
+# <img src=".github/logo.png" align="right" width="128" alt="XAuth logo">XAuthPurePerms
 
 [![Build](https://github.com/newlandpe/xauth-scope-pureperms/actions/workflows/build.yml/badge.svg)](https://github.com/newlandpe/xauth-scope-pureperms/actions/workflows/build.yml)
 
